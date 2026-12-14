@@ -1,12 +1,9 @@
-
-from catalog.apps import CatalogConfig
-
 from django.urls import path
+from catalog import views
 
-app_name = CatalogConfig.name
+app_name = "catalog"
 
 urlpatterns = [
-
-    path("", ),
-
+    path("", views.home, name="home"),
+    path("contacts/", views.contacts, name="contacts"),
 ]
