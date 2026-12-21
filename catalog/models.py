@@ -1,35 +1,32 @@
 from django.db import models
 
+class Category(models.Model):
+    name = models.CharField(max_length=150, verbose_name='Наименование', help_text="Введите наименование категории",)
+    description = models.TextField(verbose_name="Описание", blank=True, null=True, help_text="Введите описание категории",)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Категория"
+        verbose_name_plural = "Категории"
+        ordering = ["name"]
+
 class Product(models.Model):
-    name = models.CharField(max_length=150, verbose_name='Наименование')
-    description = models.CharField(max_length=150, verbose_name='Описание')
-    image = models.ima
-    birth_date = models.DateField(verbose_name='Дата рождения')
+    name = models.CharField(max_length=150, verbose_name='Наименование', help_text="Введите наименование продукта",)
+    description = models.TextField(verbose_name='Описание', blank=True, null=True, help_text="Введите описание продукта")
+    image = models.ImageField(upload_to='catalog/photo', blank=True, null=True, verbose_name="Изображение", help_text="Загрузите изображение продукта",)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="products", verbose_name="Категория", help_text="Выберите категорию продукта", )
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name="Цена за покупку", help_text="Введите цену за покупку",)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
+    updated_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата последнего изменения')
 
     def __str__(self):
-        return f'{self.first_name} {self.last_name}'
+        return self.name
 
     class Meta:
-        verbose_name = "автор"
-        verbose_name_plural = "авторы"
-        ordering = ["last_name"]
+        verbose_name = "Продукт"
+        verbose_name_plural = "Продукты"
+        ordering = ["name"]
 
-class Book(models.Model):
-    title = models.CharField(max_length=200, verbose_name='Название')
-    publication_date = models.DateField(verbose_name="Дата публикации")
-    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name='books')
 
-    def __str__(self):
-        return self.title
-
-    class Meta:
-        verbose_name = 'книга'
-        verbose_name_plural = 'книги'
-        ordering = ['title']
-наименование,
-описание,
-изображение,
-категория,
-цена за покупку,
-дата создания,
-дата последнего изменения.
