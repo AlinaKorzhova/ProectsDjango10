@@ -1,0 +1,65 @@
+[
+{
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+        "name": "test",
+        "description": "test"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+        "name": "овощ",
+        "description": "свежий урожай"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+        "name": "фрукт",
+        "description": "экзотический фрукт"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+        "name": "помидор",
+        "description": "красный",
+        "image": "",
+        "category": 2,
+        "price": "100.00",
+        "created_at": "2026-12-21T15:25:18.557Z",
+        "updated_at": "2026-12-21T15:25:18.557Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+        "name": "манго",
+        "description": "сочный",
+        "image": "",
+        "category": 3,
+        "price": "120.00",
+        "created_at": "2026-12-21T15:25:46.759Z",
+        "updated_at": "2026-12-21T15:25:46.759Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+        "name": "помидор",
+        "description": "желтый",
+        "image": "",
+        "category": 2,
+        "price": "100.00",
+        "created_at": "2026-12-21T15:26:21.265Z",
+        "updated_at": "2026-12-21T15:26:21.265Z"
+    }
+}
+]
